@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Real Estate & Web Development</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f5f0e8;
+      --dark: #0e0d0b;
+      --dark2: #1a1814;
+      --mid: #2e2b26;
+      --text-muted: #8a8478;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 5vw;
+      background: transparent;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(14,13,11,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    /* ── REPLACE THIS URL WITH YOUR OWN IMAGE ── */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        url('YOUR_IMAGE_URL_HERE') center/cover no-repeat;
+      /* ↑ Paste your image URL above, e.g.:
+         url('https://example.com/your-photo.jpg')
+         Or use a local file path when serving locally */
+      filter: brightness(0.55);
+      transform: scale(1.04);
+      animation: zoomOut 1.6s ease forwards;
+    }
+
+    @keyframes zoomOut {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.0); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(14,13,11,0.95) 0%,
+        rgba(14,13,11,0.4) 45%,
+        transparent 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 5vw 6rem;
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s ease forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      color: rgba(245,240,232,0.65);
+      font-weight: 300;
+      max-width: 440px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.85s ease forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 2.5rem;
+      padding: 0.9rem 2rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.05s ease forwards;
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .hero-cta svg { transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 5vw;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.4s ease forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: lineGrow 1.5s 1.6s ease forwards;
+      transform-origin: top;
+      transform: scaleY(0);
+    }
+    @keyframes lineGrow { to { transform: scaleY(1); } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 7rem 5vw; }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 2rem 0;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--dark2);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-body {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: rgba(245,240,232,0.72);
+      font-weight: 300;
+    }
+    .about-body strong { color: var(--gold-light); font-weight: 500; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .stat {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.2rem;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--mid);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: -10px;
+      width: 60px; height: 60px;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+    }
+    .about-card::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; right: -10px;
+      width: 60px; height: 60px;
+      border-bottom: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+    }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .tag {
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(201,168,76,0.35);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── EXPERTISE ─── */
+    #expertise { background: var(--dark); }
+    .expertise-header { max-width: 1200px; margin: 0 auto 4rem; }
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(201,168,76,0.15);
+    }
+    .expertise-card {
+      background: var(--dark);
+      padding: 3rem 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .expertise-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .expertise-card:hover { background: var(--dark2); }
+    .expertise-card:hover::before { transform: scaleX(1); }
+    .expertise-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .expertise-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .expertise-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .expertise-list {
+      margin-top: 1.5rem;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .expertise-list li {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.5);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .expertise-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: var(--dark2); }
+    .projects-header { max-width: 1200px; margin: 0 auto 4rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .project-card {
+      background: var(--mid);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 2.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+    .project-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+    }
+    .project-category {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .project-tech {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .tech-chip {
+      font-size: 0.65rem;
+      padding: 0.25rem 0.7rem;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+    .project-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* ─── SKILLS ─── */
+    #skills { background: var(--dark); }
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .skills-bars { display: flex; flex-direction: column; gap: 1.8rem; }
+    .skill-item {}
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+    .skill-name { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); }
+    .skill-pct { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); }
+    .skill-track {
+      height: 2px;
+      background: rgba(201,168,76,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-fill {
+      position: absolute;
+      top: 0; left: 0; height: 100%;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--dark2); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .contact-text p {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.6);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-top: 1rem;
+    }
+    .contact-info {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .contact-info-item span { color: var(--gold); font-size: 1rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .form-group input,
+    .form-group textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      padding: 0.7rem 0;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-bottom-color: var(--gold); }
+    .form-group textarea { resize: none; height: 100px; }
+    .btn-submit {
+      padding: 1rem 2.4rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      padding: 2.5rem 5vw;
+      border-top: 1px solid rgba(201,168,76,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-social a {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--gold); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(14,13,11,0.97);
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        z-index: 99;
+      }
+      .nav-links.open a { font-size: 1.1rem; }
+      .hamburger { display: flex; z-index: 101; }
+      .about-grid,
+      .skills-layout,
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-content { padding-bottom: 5rem; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 5rem 6vw; }
+      .about-stats { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="nav-logo">Portfolio.</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#expertise" onclick="closeMenu()">Expertise</a></li>
+    <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+    <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Real Estate · Web Development</p>
+    <h1 class="hero-title">Building <em>Futures</em><br>Digitally &amp; Physically</h1>
+    <p class="hero-sub">Bridging the world of property and technology — from modern web platforms to strategic real estate growth.</p>
+    <a href="#about" class="hero-cta">
+      Discover More
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">Driven by Vision,<br>Defined by Results</h2>
+      <div class="divider"></div>
+      <p class="about-body">
+        <strong>Ambitious and innovative</strong> individual with a strong passion for <strong>Real Estate</strong> and <strong>Web Application Development</strong>. Skilled in building modern digital solutions and analyzing real estate trends to drive growth and efficiency.
+        <br><br>
+        Dedicated to creating <strong>user-friendly platforms</strong> and delivering value through technology and property development.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Properties Analyzed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal" style="transition-delay:0.2s">
+      <div class="about-card">
+        <p class="about-quote">"Where technology meets property — creating value at every intersection."</p>
+        <div class="about-tags">
+          <span class="tag">Real Estate</span>
+          <span class="tag">Web Apps</span>
+          <span class="tag">Digital Strategy</span>
+          <span class="tag">UX Design</span>
+          <span class="tag">Property Analysis</span>
+          <span class="tag">Innovation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERTISE ── -->
+<section id="expertise">
+  <div class="expertise-header reveal">
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">Areas of Expertise</h2>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <div class="expertise-icon">🏙️</div>
+      <h3 class="expertise-title">Real Estate Strategy</h3>
+      <p class="expertise-desc">Analyzing markets, identifying opportunities, and driving property growth through data-driven decisions.</p>
+      <ul class="expertise-list">
+        <li>Market trend analysis</li>
+        <li>Investment evaluation</li>
+        <li>Property development consulting</li>
+        <li>Portfolio optimization</li>
+      </ul>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.15s">
+      <div class="expertise-icon">💻</div>
+      <h3 class="expertise-title">Web Application Development</h3>
+      <p class="expertise-desc">Engineering modern, scalable web platforms with clean code and exceptional user experiences.</p>
+      <ul class="expertise-list">
+        <li>Full-stack development</li>
+        <li>Responsive design systems</li>
+        <li>API integration</li>
+        <li>Performance optimization</li>
+      </ul>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.3s">
+      <div class="expertise-icon">🔗</div>
+      <h3 class="expertise-title">PropTech Innovation</h3>
+      <p class="expertise-desc">Merging property expertise with digital tools to build next-generation real estate platforms.</p>
+      <ul class="expertise-list">
+        <li>Property listing platforms</li>
+        <li>Digital valuation tools</li>
+        <li>Tenant management systems</li>
+        <li>Smart investment dashboards</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <p class="project-category">Web Application</p>
+      <h3 class="project-title">PropertyHub Platform</h3>
+      <p class="project-desc">A full-stack real estate listing and management platform with AI-driven valuation, interactive maps, and seamless tenant-landlord communication.</p>
+      <div class="project-footer">
+        <div class="project-tech">
+          <span class="tech-chip">React</span>
+          <span class="tech-chip">Node.js</span>
+          <span class="tech-chip">MongoDB</span>
+        </div>
+        <a href="#" class="project-link">View →</a>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.15s">
+      <p class="project-category">Real Estate</p>
+      <h3 class="project-title">Urban Residences Analysis</h3>
+      <p class="project-desc">Comprehensive market analysis and investment feasibility study for a 24-unit urban residential development, including ROI projections and risk assessment.</p>
+      <div class="project-footer">
+        <div class="project-tech">
+          <span class="tech-chip">Data Analysis</span>
+          <span class="tech-chip">Market Research</span>
+        </div>
+        <a href="#" class="project-link">View →</a>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.1s">
+      <p class="project-category">PropTech</p>
+      <h3 class="project-title">Smart Investment Dashboard</h3>
+      <p class="project-desc">Interactive dashboard for real estate investors to track portfolio performance, compare market benchmarks, and forecast returns in real time.</p>
+      <div class="project-footer">
+        <div class="project-tech">
+          <span class="tech-chip">Vue.js</span>
+          <span class="tech-chip">D3.js</span>
+          <span class="tech-chip">Firebase</span>
+        </div>
+        <a href="#" class="project-link">View →</a>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.25s">
+      <p class="project-category">Web Application</p>
+      <h3 class="project-title">Digital Agency Website</h3>
+      <p class="project-desc">High-performance marketing site for a digital agency, featuring animated storytelling, custom CMS integration, and 98+ Lighthouse performance score.</p>
+      <div class="project-footer">
+        <div class="project-tech">
+          <span class="tech-chip">Next.js</span>
+          <span class="tech-chip">Sanity CMS</span>
+          <span class="tech-chip">GSAP</span>
+        </div>
+        <a href="#" class="project-link">View →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="skills-layout">
+    <div class="reveal">
+      <p class="section-label">Capabilities</p>
+      <h2 class="section-title">Skills &amp;<br>Proficiency</h2>
+      <div class="divider"></div>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.8;font-weight:300;">A blend of technical precision and strategic insight — across code, design, and real estate markets.</p>
+    </div>
+    <div class="skills-bars reveal" style="transition-delay:0.2s" id="skillBars">
+      <div class="skill-item">
+        <div class="skill-meta">
+          <span class="skill-name">Web Development</span>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-meta">
+          <span class="skill-name">Real Estate Analysis</span>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-meta">
+          <span class="skill-name">UI / UX Design</span>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-meta">
+          <span class="skill-name">PropTech Solutions</span>
+          <span class="skill-pct">78%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-meta">
+          <span class="skill-name">Data & Market Research</span>
+          <span class="skill-pct">82%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-w="82"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-meta">
+          <span class="skill-name">Project Management</span>
+          <span class="skill-pct">75%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="reveal">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Build<br>Something Together</h2>
+      <div class="divider"></div>
+      <p>Whether it's a web project, real estate consultation, or a collaboration opportunity — I'd love to connect.</p>
+      <div class="contact-info">
+        <div class="contact-info-item"><span>📍</span> Lagos, Nigeria</div>
+        <div class="contact-info-item"><span>📧</span> hello@yourportfolio.com</div>
+        <div class="contact-info-item"><span>📞</span> +234 000 000 0000</div>
+      </div>
+    </div>
+    <div class="contact-form reveal" style="transition-delay:0.2s">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Project Inquiry"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project…"></textarea>
+      </div>
+      <button class="btn-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Portfolio.</div>
+  <p class="footer-copy">© 2026 · Real Estate &amp; Web Development</p>
+  <div class="footer-social">
+    <a href="#">LinkedIn</a>
+    <a href="#">GitHub</a>
+    <a href="#">Twitter</a>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars when visible
+        const fills = e.target.querySelectorAll('.skill-fill');
+        fills.forEach(f => {
+          f.style.width = f.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Skill bars triggered on section enter too
+  const skillSection = document.getElementById('skills');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.skill-fill').forEach(f => {
+          f.style.width = f.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+  skillObserver.observe(skillSection);
+</script>
+</body>
+</html>

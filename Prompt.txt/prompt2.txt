@@ -1,0 +1,32 @@
+I want to build a personal portfolio website but I do not know how to. My name is Ebube Favour.
+I am currently an AI and Machine Learning intern with Turing Tech LLC. I had to enroll in this course because I want to apply tech knowledge to creating and improving value in the Real Estate Sector,Transportation Sector and the Education Sector. I have spent over 5 years in these fields. 
+I am also a certified Realtor, A developer in progress looking to use the knowledge of Ai to change the Real Estate Developing Sector.
+I am working on a few projects in AI as well as in my stated industry fields which I will list at the end of this prompt.
+
+I believe you are an expert website designer and developer. Build and design for me a personal portfolio website to reflect the briefing given. Render the site professionally so that users will be captivated by it.
+
+Site Layout:
+1.	A menu/navigation bar that is fixed to enable users return to any section at any time. This bar should house buttons such as: Home, About, Skills, Projects, Contact. Each of these buttons should lead to the relevant sections. 
+2.	A hero section that captures my professional photograph using it as a background image for the Hero Section; 
+3.	A footer that shows my social media links and relevant addresses, Let the links be able to open once clicked to reveal details or information neeeded.
+Be sure to design the navigation such that each button opens to a detailed view of the relevant section. For example, the “About” section, there should be a button that opens to my resume, blog, etc. Make the site responsive to work on mobile, tablet and desktop.
+
+Use HTML, CSS and Javascript to build it. Use Canva, Figma or any other design tool you deem fit to make it beautiful. 
+
+PROJECTS TO BE LINKED: 
+
+AI projects:
+Project Name: Quicks
+Goal: Helps in Fast tracking of Spending and Income
+Tech Stack: HTML, CSS, Javascript.
+Status: Work in progress
+
+Project Name:Show. 
+Goal: A video Platform just like Youtube,Instagram, Tiktok.
+Tech Stack: HTML, CSS, Javascript
+Status: Work in progress
+
+Industry Projects:
+Project Name: NF Realty. 
+Goal: Create a customer-friendly ambience for “For the Actual Value, Cost in building,Maintaining Exisiting Properties” This will cover all forms of realestate. Houses built with containers are also included. 
+
